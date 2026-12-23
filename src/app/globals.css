@@ -1,0 +1,175 @@
+/* ---------- Tokens. Hex values match the reference site exactly. ---------- */
+:root {
+  --blue: #36c5f0;
+  --yellow: #ecb22e;
+  --green: #2fbc81;
+  --pink: #e01e5a;
+  --blue-tint: #a4e5f8;
+  --yellow-tint: #f5dda1;
+  --green-tint: #a1dfc5;
+  --pink-tint: #fabed1;
+  --ink: #111212;
+  --white: #ffffff;
+  --footer-line: #767777;
+  --footer-2: #c6c6c7;
+
+  /* Light theme */
+  --canvas: #ffffff;
+  --grid: #ededed;
+  --surface: #ffffff;
+  --surface-2: #f1f1f1;
+  --line: #c6c6c7;
+  --text: #111212;
+  --text-2: #454747;
+  --text-3: #6b6c6c;
+  --footer: #111212;
+  --invert: #111212;
+  --on-invert: #ffffff;
+  color-scheme: light;
+
+  /* Accent defaults to blue. Set data-accent on any wrapper to change it. */
+  --accent: var(--blue);
+  --tint: var(--blue-tint);
+  --on-accent: var(--ink);
+
+  --wide: 1240px;
+  --read: 960px;
+  --gutter: 40px;
+  --nav-h: 56px;
+  --grid-size: 100px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-theme="dark"] {
+  --canvas: #111212;
+  --grid: #1f2020;
+  --surface: #1c1c1c;
+  --surface-2: #262727;
+  --line: #454747;
+  --text: #ffffff;
+  --text-2: #c6c6c7;
+  --text-3: #aaabab;
+  --footer: #1c1c1c;
+  --invert: #ffffff;
+  --on-invert: #111212;
+  color-scheme: dark;
+}
+[data-accent="blue"] { --accent: var(--blue); --tint: var(--blue-tint); --on-accent: var(--ink); }
+[data-accent="yellow"] { --accent: var(--yellow); --tint: var(--yellow-tint); --on-accent: var(--ink); }
+[data-accent="green"] { --accent: var(--green); --tint: var(--green-tint); --on-accent: var(--ink); }
+[data-accent="pink"] { --accent: var(--pink); --tint: var(--pink-tint); --on-accent: var(--white); }
+
+@media (max-width: 1199px) { :root { --gutter: 32px; } }
+@media (max-width: 809px) { :root { --gutter: 16px; --grid-size: 80px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 32px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  color: var(--text);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-variation-settings: "opsz" 32;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+::selection { background: var(--blue); color: var(--ink); }
+
+/* ---------- Type. Sizes, leading and tracking match the reference. ---------- */
+.display, .title {
+  font-family: var(--font-flux), var(--font-inter), sans-serif;
+  font-variation-settings: "wdth" 300;
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.025em;
+  word-spacing: -0.42em;
+  text-transform: uppercase;
+}
+.display { font-size: 150px; }
+.title { font-size: 120px; }
+.h3 { font-size: 68px; line-height: 1.1; letter-spacing: -0.03em; }
+.h4 { font-size: 40px; line-height: 1.15; letter-spacing: -0.03em; }
+.h5 { font-size: 24px; line-height: 1.25; letter-spacing: -0.03em; }
+.lead { font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; color: var(--text-2); }
+.mono {
+  font-family: var(--font-mono), monospace;
+  font-variation-settings: normal;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.hand {
+  font-family: var(--font-hand), cursive;
+  font-variation-settings: normal;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.muted { color: var(--text-2); }
+@media (max-width: 1199px) {
+  .display { font-size: 120px; }
+  .title { font-size: 80px; }
+  .h3 { font-size: 44px; }
+  .h4 { font-size: 32px; }
+  .hand { font-size: 28px; }
+}
+@media (max-width: 809px) {
+  .display { font-size: 72px; }
+  .title { font-size: 56px; }
+  .h3 { font-size: 32px; }
+  .h4 { font-size: 25px; }
+  .h5 { font-size: 21px; }
+  .lead { font-size: 18px; }
+  .hand { font-size: 24px; }
+}
+
+/* ---------- Layout and shared parts ---------- */
+.wrap { width: 100%; max-width: calc(var(--wide) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.page { padding-top: calc(var(--nav-h) + 72px); }
+.section { padding-block: 72px; }
+@media (max-width: 809px) { .page { padding-top: calc(var(--nav-h) + 40px); } .section { padding-block: 48px; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 18px; white-space: nowrap;
+  background: var(--surface); color: var(--text); border: 1px solid var(--text);
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn-solid { background: var(--invert); color: var(--on-invert); border-color: var(--invert); }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 2px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* The new theme spreads out from the toggle. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-change::view-transition-new(root) { animation: theme-spread 0.5s var(--ease); }
+@keyframes theme-spread {
+  from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); }
+  to { clip-path: circle(150vmax at var(--tx, 100%) var(--ty, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html.theme-change::view-transition-new(root) { animation: none; }
+}

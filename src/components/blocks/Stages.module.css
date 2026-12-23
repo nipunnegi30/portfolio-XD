@@ -1,0 +1,22 @@
+.box { background: var(--surface); border: 1px solid var(--line); }
+.steps { display: flex; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.steps li { flex: 1; min-width: 104px; }
+.step { position: relative; width: 100%; text-align: left; padding: 20px 20px 16px; display: grid; gap: 10px; border-bottom: 4px solid transparent; }
+.step:hover { background: var(--surface-2); }
+.step:focus-visible { outline-offset: -4px; }
+.dot { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 14px; }
+.step[data-done] .dot { background: var(--tint); color: var(--ink); border-color: transparent; }
+.step[aria-current] { border-bottom-color: var(--accent); }
+.step[aria-current] .dot { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.body { padding: 28px 32px 32px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.count { color: var(--text-3); font-size: 14px; margin-bottom: 4px; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; padding: 0; }
+.arrows button:disabled { opacity: 0.35; cursor: default; background: none; color: var(--text); border-color: var(--line); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; font-size: 18px; animation: in 0.25s var(--ease); }
+.compare > div { padding: 20px; background: var(--surface-2); }
+.compare .after { background: var(--tint); color: var(--ink); }
+.after p:first-child { font-size: 14px; margin-bottom: 4px; }
+@keyframes in { from { opacity: 0; } }
+@media (max-width: 809px) { .compare { grid-template-columns: 1fr; font-size: 16px; } .body { padding: 20px; } .step { padding: 16px 14px 12px; } }

@@ -1,0 +1,8 @@
+.frame { position: relative; border: 2px solid var(--accent); }
+.pad { padding: 8px; background: var(--surface); }
+.label { position: absolute; left: -2px; bottom: 100%; margin-bottom: 8px; padding: 4px 6px; background: var(--accent); color: var(--on-accent); }
+.handles i { position: absolute; z-index: 2; width: 12px; height: 12px; background: var(--canvas); border: 2px solid var(--accent); }
+.handles i:nth-child(1) { top: -7px; left: -7px; }
+.handles i:nth-child(2) { top: -7px; right: -7px; }
+.handles i:nth-child(3) { bottom: -7px; left: -7px; }
+.handles i:nth-child(4) { bottom: -7px; right: -7px; }

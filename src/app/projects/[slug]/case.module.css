@@ -1,0 +1,42 @@
+.col { width: 100%; max-width: calc(var(--read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.title { margin-top: 40px; max-width: 18ch; }
+.summary { margin-top: 16px; max-width: 58ch; }
+.sample { margin-top: 24px; display: inline-block; padding: 10px 14px; background: var(--yellow-tint); color: var(--ink); font-size: 14px; }
+.heroFrame { margin-top: 72px; }
+.hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px 40px; margin-top: 40px; }
+.meta dl { display: flex; flex-wrap: wrap; gap: 20px 48px; }
+.meta dt { font-size: 14px; color: var(--text-3); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.body { width: 100%; max-width: calc(var(--read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-top: 120px; scroll-margin-top: -32px; }
+.tag { display: inline-block; padding: 5px 8px; background: var(--accent); color: var(--on-accent); }
+.heading { margin-top: 16px; max-width: 20ch; }
+.intro { margin-top: 14px; max-width: 60ch; }
+.blocks { display: grid; gap: 40px; margin-top: 40px; }
+.blocks > * { min-width: 0; }
+
+.nextFrame { margin-top: 120px; background: var(--surface); }
+.next { display: grid; grid-template-columns: 1fr 280px; }
+.next > span:first-child { display: grid; gap: 14px; align-content: center; justify-items: start; padding: 32px; }
+.next:hover { background: var(--surface-2); }
+.nextPic { position: relative; min-height: 220px; overflow: hidden; }
+.small { font-size: 14px; color: var(--text-3); }
+
+@media (min-width: 1360px) {
+  /* The outline hangs in the left margin; the reading column stays centred. */
+  .body { max-width: none; padding: 0; display: grid; grid-template-columns: 1fr var(--read) 1fr; }
+  .body > nav { justify-self: end; width: 160px; margin: 120px 24px 0 0; }
+}
+@media (max-width: 809px) {
+  .title { margin-top: 28px; }
+  .heroFrame { margin-top: 56px; }
+  .hero { aspect-ratio: 4 / 3; }
+  .section { padding-top: 80px; }
+  .blocks { gap: 28px; margin-top: 28px; }
+  .nextFrame { margin-top: 80px; }
+  .next { grid-template-columns: 1fr; }
+  .nextPic { order: -1; min-height: 180px; }
+  .next > span:first-child { padding: 24px 20px; }
+}

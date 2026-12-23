@@ -1,0 +1,23 @@
+.box { position: relative; width: 100%; --pad: 24; }
+.frame { display: inline-block; vertical-align: top; }
+.name { padding: calc(var(--pad) * 1px) calc(var(--pad) * 1px) calc(var(--pad) * 1px - 0.1em); white-space: nowrap; transition: font-variation-settings 0.12s linear; }
+.name span { display: inline-block; }
+.name span + span { margin-left: 0.22em; }
+.frame[data-dragging] .name { transition: none; }
+.clip { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; overflow: hidden; }
+.probe { position: absolute; left: 0; top: 0; visibility: hidden; padding: 0; transition: none; pointer-events: none; max-width: none; }
+.grip { position: absolute; top: 0; bottom: 0; right: -22px; width: 44px; cursor: ew-resize; touch-action: none; }
+.grip::after { content: ""; position: absolute; top: 50%; right: 13px; width: 16px; height: 44px; margin-top: -22px; background: var(--accent); border: 2px solid var(--text); transition: transform 0.15s; }
+.grip:hover::after { transform: scale(1.15); }
+.grip:focus-visible { outline: none; }
+.grip:focus-visible::after { outline: 3px solid var(--text); outline-offset: 3px; }
+.hint { position: absolute; top: calc(100% + 6px); right: -72px; display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; transition: opacity 0.3s; }
+.hint svg { translate: 0 -6px; }
+.hint[data-gone] { opacity: 0; }
+@media (max-width: 1199px) { .hint { right: 0; } .hint svg { order: 2; scale: -1 1; } }
+@media (max-width: 809px) {
+  .box { --pad: 16; }
+  .name { font-size: 96px; }
+  .name span { display: block; }
+  .name span + span { margin: 0.14em 0 0; }
+}
