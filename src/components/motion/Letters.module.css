@@ -1,0 +1,8 @@
+.line { display: block; }
+.word { display: inline-block; white-space: nowrap; }
+.letters b { display: inline-block; font-weight: inherit; transform-origin: 50% 100%; transition: font-variation-settings 0.25s ease-out; }
+.letters[data-state="wait"] b { transform: scaleY(0); }
+.letters[data-state="go"] b { animation: stand 0.55s var(--spring) both; animation-delay: calc(var(--i) * 32ms + 60ms); }
+.letters .apostrophe { width: 0.2em; height: 0.26em; margin-left: 0.03em; vertical-align: 0.42em; background: currentColor; clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
+@keyframes stand { from { transform: scaleY(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .letters b { animation: none !important; } }

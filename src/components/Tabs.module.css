@@ -1,9 +1,10 @@
 .box { background: var(--surface); border: 1px solid var(--line); }
 .list { display: flex; flex-wrap: wrap; padding: 8px; border-bottom: 1px solid var(--line); }
 .tab { min-height: 44px; padding: 0 18px; }
+.tab { transition: background-color 0.2s, color 0.2s; }
 .tab:hover { background: var(--surface-2); }
 .tab[aria-selected="true"] { background: var(--invert); color: var(--on-invert); }
 .panel { padding: 32px; }
-.panel:not([hidden]) { animation: show 0.25s var(--ease); }
-@keyframes show { from { opacity: 0; } }
+.panel:not([hidden]) { animation: show 0.45s var(--ease); }
+@keyframes show { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (max-width: 809px) { .panel { padding: 20px; } .tab { padding: 0 14px; } }

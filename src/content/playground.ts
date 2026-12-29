@@ -1,21 +1,40 @@
-import type { Picture } from "@/components/ImageSlot";
+import type { DoodleName } from "@/components/stickers/Doodle";
 import type { Accent } from "./projects/types";
 
-export type Item =
-  | { id: string; kind: "picture"; x: number; y: number; w: number; h: number; tilt: number; accent: Accent; picture: Picture }
-  | { id: string; kind: "note"; x: number; y: number; tilt: number; accent: Accent; text: string };
+/**
+ * The photos and videos are not listed here. They are read from the folder public/playground, and each file name is its caption.
+ * This file holds the words around them and the places they can go.
+ */
+export const playground = {
+  hint: "Drag around, open any card",
+  /** Fill empty places with placeholders. Set to false before you publish, or once the board looks full enough. */
+  placeholders: true,
+  blankNames: { image: "Image name", video: "Video name" },
+  blankText: "This is a placeholder. Put an image or video in the folder public/playground and its file name becomes this caption.",
+  brokenText: "This browser cannot show this file. Saving it as a jpg or mp4 usually helps.",
+};
 
-/** Positions are in pixels on a 2000 by 1300 board. */
-export const board = { w: 2000, h: 1300 };
-export const items: Item[] = [
-  { id: "hills", kind: "picture", x: 120, y: 120, w: 340, h: 340, tilt: -4, accent: "green", picture: { alt: "Drawing of green hills and a pale sun", art: "hills" } },
-  { id: "n1", kind: "note", x: 380, y: 90, tilt: 5, accent: "blue", text: "things that never became projects" },
-  { id: "desk", kind: "picture", x: 620, y: 210, w: 400, h: 400, tilt: 3, accent: "yellow", picture: { alt: "Drawing of a desk with a screen and a mug", art: "desk" } },
-  { id: "n2", kind: "note", x: 540, y: 570, tilt: -6, accent: "pink", text: "move me around" },
-  { id: "stack", kind: "picture", x: 230, y: 600, w: 300, h: 300, tilt: 6, accent: "pink", picture: { alt: "Drawing of balanced shapes", art: "stack" } },
-  { id: "drum", kind: "picture", x: 1140, y: 110, w: 480, h: 320, tilt: -3, accent: "blue", picture: { alt: "Drawing of a washing machine drum", art: "drum" } },
-  { id: "arrow", kind: "picture", x: 1240, y: 560, w: 420, h: 280, tilt: 5, accent: "pink", picture: { alt: "Drawing of an arrow", art: "arrow" } },
-  { id: "n3", kind: "note", x: 1090, y: 500, tilt: 4, accent: "yellow", text: "swap these for your own" },
-  { id: "pages", kind: "picture", x: 700, y: 800, w: 420, h: 280, tilt: -5, accent: "green", picture: { alt: "Drawing of an open book", art: "pages" } },
-  { id: "portrait", kind: "picture", x: 1480, y: 900, w: 280, h: 280, tilt: 4, accent: "yellow", picture: { alt: "Drawing of a person", art: "portrait" } },
+export type NoteSide = "top-left" | "top" | "right" | "bottom" | "bottom-right" | "left";
+export type Slot = { x: number; y: number; size: number; tilt: number; accent: Accent; note: NoteSide; blank: "image" | "video" };
+
+/** The part of the board that holds the cards, in pixels. The grid goes on around it, but looking around stops soon after. */
+export const board = { w: 1900, h: 1100 };
+/** One place per card, so this list is also how many cards there are. Files fill it from the top down. size is roughly the width. */
+export const slots: Slot[] = [
+  { x: 330, y: 120, size: 160, tilt: 2, accent: "yellow", note: "top-left", blank: "image" },
+  { x: 880, y: 340, size: 210, tilt: -5, accent: "blue", note: "top-left", blank: "video" },
+  { x: 640, y: 100, size: 130, tilt: 6, accent: "green", note: "bottom", blank: "image" },
+  { x: 180, y: 440, size: 115, tilt: 3, accent: "blue", note: "left", blank: "image" },
+  { x: 1260, y: 150, size: 140, tilt: -3, accent: "pink", note: "right", blank: "video" },
+  { x: 550, y: 480, size: 135, tilt: -6, accent: "yellow", note: "top", blank: "image" },
+  { x: 1560, y: 470, size: 180, tilt: 4, accent: "green", note: "top-left", blank: "image" },
+  { x: 1130, y: 800, size: 150, tilt: -3, accent: "pink", note: "right", blank: "video" },
+];
+
+export type StickerSpot = { x: number; y: number; size: number; tilt: number; accent: Accent; doodle: DoodleName; name: string };
+/** Small extras. Empty the list for cards only. */
+export const stickers: StickerSpot[] = [
+  { x: 1090, y: 180, size: 54, tilt: 8, accent: "pink", doodle: "love", name: "Heart message sticker" },
+  { x: 400, y: 790, size: 58, tilt: -8, accent: "yellow", doodle: "smiley", name: "Smiling sun sticker" },
+  { x: 1500, y: 860, size: 54, tilt: 8, accent: "blue", doodle: "pinwheel", name: "Pinwheel sticker" },
 ];

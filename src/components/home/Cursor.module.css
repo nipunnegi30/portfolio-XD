@@ -1,0 +1,9 @@
+.cursor { position: fixed; inset: 0 auto auto 0; z-index: 60; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.cursor[data-on] { opacity: 1; }
+/* Tucked under the tail of the pointer. */
+.label { position: absolute; top: 24px; left: 20px; padding: 5px 9px; border: 2px solid var(--ink); border-radius: 0 14px 14px; background: var(--blue); color: var(--ink); font-size: 13px; line-height: 1.1; white-space: nowrap; transform-origin: 0 0; transition: scale 0.2s var(--spring), background-color 0.2s; }
+.cursor[data-flip] .label { left: auto; right: 4px; border-radius: 14px 0 14px 14px; transform-origin: 100% 0; }
+.cursor[data-named] .label { scale: 1.15; background: var(--yellow); }
+.cursor[data-press] .label { scale: 0.88; }
+@media not all and (hover: hover) and (pointer: fine) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { display: none; } }

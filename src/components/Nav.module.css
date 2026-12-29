@@ -1,13 +1,67 @@
 .bar { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h); display: flex; align-items: center; padding-right: 16px; background: var(--canvas); border-bottom: 1px solid var(--line); }
-.logo { height: 100%; min-width: 64px; display: grid; place-items: center; border-right: 1px solid var(--line); font-family: var(--font-flux); font-variation-settings: "wdth" 400; font-size: 24px; text-transform: uppercase; }
-.nav { flex: 1; display: flex; height: 100%; }
-.item { display: flex; align-items: center; gap: 10px; padding: 0 16px; font-family: var(--font-mono); font-variation-settings: normal; font-size: 14px; letter-spacing: -0.03em; text-transform: uppercase; }
-.item:hover { background: var(--surface-2); }
-.item[aria-current] { background: var(--blue); color: var(--ink); }
+.nav { flex: 1; display: flex; align-items: center; height: 100%; }
+.item { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 16px; font-family: var(--font-mono); font-variation-settings: normal; font-size: 14px; letter-spacing: -0.03em; text-transform: uppercase; }
+.item { position: relative; z-index: 1; transition: color 0.2s; }
+/* Each page has its own colour: the icon always, a pastel when pointed at, the full colour when you are there. */
+.item svg { color: var(--accent); transition: color 0.2s; }
+.item:not([aria-current]):hover { background: var(--tint); color: var(--on-tint); }
+.item[aria-current], .item[aria-current] svg { color: var(--on-accent); }
+.nav:not([data-marked]) .item[aria-current] { background: var(--accent); }
+.mark { position: absolute; background: var(--accent); transition: background-color 0.4s var(--ease), left 0.4s var(--ease), top 0.4s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease); }
+/* Each icon has its own greeting. */
+.item svg { transform-origin: 50% 60%; }
+.item:hover [data-icon="home"] { animation: hop 0.5s var(--ease); }
+.item:hover [data-icon="smile"] { animation: nod 0.6s ease-in-out; }
+.item:hover [data-icon="trio"] { animation: roll 0.6s var(--spring); }
+.item:hover [data-icon="pinwheel"] { animation: roll 0.8s var(--spring); }
+.item:hover [data-icon="resume"] { animation: nod 0.6s ease-in-out; }
+.item:hover [data-icon="love"] { animation: beat 0.6s ease-in-out; }
+@keyframes hop { 40% { transform: translateY(-5px); } 70% { transform: translateY(1px) scaleY(0.9); } }
+@keyframes nod { 30% { transform: rotate(-18deg); } 65% { transform: rotate(14deg); } }
+@keyframes roll { to { transform: rotate(1turn); } }
+@keyframes beat { 30% { transform: scale(1.3); } 60% { transform: scale(0.9); } }
+
+/* How far down the page you are. */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+@supports (animation-timeline: scroll()) { .progress { animation: progress linear both; animation-timeline: scroll(root); } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.side { display: flex; align-items: center; gap: 12px; height: 100%; }
+.chip { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); font-size: 13px; }
+.chip { transition: background-color 0.2s, border-radius 0.3s var(--spring); }
+.contactChip { position: relative; display: grid; align-items: center; height: 100%; }
+.contactChip[data-open] .chip { background: var(--blue); color: var(--ink); border-radius: 0; }
+.contactChip[data-state="done"] .chip { background: var(--green); color: var(--ink); }
+.contactChip[data-state="done"] .chip svg { animation: beat 0.5s var(--ease); }
+/* Unrolls from the bar. It touches the bar, so the pointer never crosses a gap on its way down. */
+.card { position: absolute; top: 100%; right: -52px; width: max-content; min-width: 260px; max-width: calc(100vw - 32px); padding: 20px; background: var(--surface); border: 1px solid var(--text); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.28s var(--ease), visibility 0s 0.28s; }
+.contactChip[data-open] .card { visibility: visible; clip-path: inset(0); transition: clip-path 0.28s var(--ease); }
+.card p:first-child { color: var(--text-2); }
+.value { margin: 8px 0 16px; font-size: 24px; line-height: 1.25; letter-spacing: -0.03em; overflow-wrap: anywhere; user-select: all; }
+.card button { width: 100%; }
+.contactChip[data-state="done"] .card button { background: var(--green); border-color: var(--green); color: var(--ink); }
+.contactChip[data-state="done"] .card button::before { background: var(--green); }
+.avatar { position: relative; width: 32px; height: 32px; border: 1px solid var(--blue); border-radius: 50%; overflow: hidden; }
+@media (min-width: 810px) {
+  /* Contact is the outlined button at the far end. */
+  .bar { padding-right: 160px; }
+  .contact { position: absolute; right: 16px; top: 8px; height: 32px; gap: 8px; border: 1px solid var(--text); }
+  .contact:not([aria-current]):hover { border-color: var(--accent); }
+}
+@media (min-width: 810px) and (max-width: 979px) {
+  .bar { padding-right: 132px; }
+  .item { gap: 7px; padding: 0 9px; }
+  /* As far from the edge as Contact is on the other side. */
+  .item:first-of-type { padding-left: 16px; }
+}
+@media (min-width: 810px) and (max-width: 859px) { .avatar { display: none; } }
 @media (max-width: 809px) {
   /* Links move to the bottom of the screen, within thumb reach. */
-  .bar { justify-content: space-between; }
+  .bar { padding-left: 16px; }
+  .side { flex: 1; gap: 8px; }
+  /* The photo sits on the left, the buttons on the right. */
+  .avatar { order: -1; margin-right: auto; }
   .nav { position: fixed; inset: auto 0 0; height: auto; background: var(--canvas); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-  .item { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 6px; height: 60px; padding: 0 2px; font-size: 11px; }
+  .card { position: fixed; top: var(--nav-h); left: 16px; right: 16px; width: auto; }
+  .item { flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; gap: 6px; height: 60px; padding: 0 2px; font-size: 11px; }
   :global(body) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }

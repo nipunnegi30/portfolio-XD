@@ -1,0 +1,23 @@
+/* What happens when is in PageTurn.tsx. Under the navigation bar (50), over everything on a page. */
+.layer { position: fixed; inset: 0; z-index: 45; overflow: hidden; }
+.lead, .sheet, .still { position: absolute; inset: 0; will-change: transform; }
+/* Light: a pastel edge, then the full colour. Dark: a bright edge, then the deep version of the same colour. */
+.lead { background: var(--tint); }
+:global([data-theme="dark"]) .lead { background: var(--accent); }
+.sheet { overflow: hidden; background: var(--panel); }
+/* The grid of the site, seen through the sheet as if it had always been there. */
+.still {
+  --lines: color-mix(in srgb, var(--on-panel) 10%, transparent);
+  background: linear-gradient(to right, var(--lines) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size), linear-gradient(to bottom, var(--lines) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size);
+}
+
+/* The page that is being left with the back button. It stands still. */
+.copy {
+  position: absolute; inset: 0; overflow: hidden; background-color: var(--canvas); background-size: var(--grid-size) var(--grid-size);
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+}
+.copy:empty { display: none; }
+.copy *, .copy *::before, .copy *::after { animation: none !important; transition: none !important; }
+/* The new page holds its entrance until the sheet moves off it. */
+:global(:root[data-turning] main) *, :global(:root[data-turning] main) *::before, :global(:root[data-turning] main) *::after { animation-play-state: paused !important; }
+@media print { .layer { display: none; } }

@@ -1,0 +1,20 @@
+/* An opened screen lies on the same grid as the page, like an opened card in the Playground. */
+.viewer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; color: var(--text); cursor: var(--pointer);
+  background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size), linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size), var(--canvas);
+}
+.viewer::backdrop { background: none; }
+.viewer[open] { animation: unroll 0.35s var(--ease); }
+@keyframes unroll { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 100%; padding: 32px 16px 24px; }
+.figure { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 100%; animation: lift 0.4s var(--spring); }
+@keyframes lift { from { scale: 0.94; } }
+.figure figcaption { max-width: 60ch; padding-inline: 8px; text-align: center; }
+.frame { position: relative; max-width: 100%; border: 2px solid var(--accent); background: var(--white); }
+.sheet { overflow-x: auto; }
+/* As large as it is, or as large as fits. */
+.sheet img { width: auto; height: auto; max-width: min(100%, 1280px); max-height: calc(100svh - 210px); }
+/* A wide strip can be moved sideways on a phone instead of shrinking to nothing. */
+.sheet[data-wide] img { max-width: none; width: max(min(calc(100vw - 40px), 1280px), 760px); }
+.controls { display: flex; align-items: center; gap: 8px; }
+.count { min-width: 76px; text-align: center; }

@@ -1,0 +1,50 @@
+.stack { --tab: 71px; --top: calc(var(--nav-h) + 33px); --body: clamp(440px, calc(100svh - var(--top) - var(--tab) - 32px), 640px); }
+.card { position: sticky; top: var(--top); height: calc(var(--tab) + var(--body)); padding-top: var(--tab); pointer-events: none; }
+.card[data-ink] { --accent: var(--invert); --on-accent: var(--on-invert); --tint: var(--surface-2); }
+.tab { position: absolute; top: 0; left: calc(100% / var(--n) * var(--i)); width: calc(100% / var(--n)); height: calc(var(--tab) + 1px); color: var(--panel); }
+.tab > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tab span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; color: var(--on-panel); }
+.tab b { font-weight: inherit; }
+.body { pointer-events: auto; position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100%; padding: 16px; background: var(--panel); color: var(--on-panel); }
+.text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-right: 24px; }
+.text > *, .picture { opacity: var(--fade, 1); }
+.date { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+.date::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--label); }
+.text h3 { margin-top: 12px; overflow-wrap: anywhere; }
+.summary { max-width: 20em; margin-top: 12px; line-height: 1.4; }
+.link { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding-block: 10px; border-bottom: 1px solid currentColor; }
+.link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.3s var(--ease); }
+.link:hover { background-size: 100% 3px; }
+/* The tab pops up a little, like a folder being picked. */
+.tab { transition: transform 0.3s var(--spring); transform-origin: 50% 100%; }
+.card:has(.body:hover) .tab { transform: scaleY(1.12); }
+.card:has(.body:hover) .tab span { transform: scaleY(0.893); }
+.tags li { transition: translate 0.25s var(--spring); }
+.tags li:hover { translate: 0 -5px; }
+.link:focus-visible { outline-color: currentColor; }
+.tags { display: flex; flex-wrap: wrap; gap: 20px 16px; margin-top: auto; font-size: 16px; }
+.tags li { position: relative; padding: 7px 8px 6px; background: var(--label); color: var(--on-label); }
+/* The little folder tab on each tag. It overlaps by a pixel, or a hairline shows between the two. */
+.tags li::before { content: ""; position: absolute; left: 0; bottom: calc(100% - 1px); width: 44px; height: 13px; background: inherit; clip-path: polygon(0 0, 73% 0, 100% 100%, 0 100%); }
+.picture { position: relative; border: 2px solid var(--label); }
+/* A see-through picture lies on the colour of the folder and grows while the folder is pointed at, as on the Projects page. */
+.picture[data-clear] { --zoom: 0.93; --stage: var(--panel); --stage-lines: color-mix(in srgb, var(--on-panel) 10%, var(--panel)); }
+.body:is(:hover, :has(:focus-visible)) .picture[data-clear] { --zoom: 1.05; }
+.picture > span:last-child i { width: 16px; height: 16px; background: var(--panel); border-color: var(--label); }
+.file { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; font-size: 16px; background: var(--label); color: var(--on-label); }
+.file i { display: grid; place-items: center; width: 22px; height: 26px; border-radius: 3px 8px 3px 3px; background: var(--on-label); color: var(--label); font-size: 9px; font-style: normal; letter-spacing: 0; }
+
+@media (max-width: 1199px) { .tab span { font-size: 14px; } }
+@media (max-width: 809px) {
+  .stack { --tab: 44px; --top: calc(var(--nav-h) + 12px); --body: clamp(480px, calc(100svh - var(--top) - var(--tab) - 76px), 640px); }
+  .tab b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 32px; padding: 12px; }
+  .text { padding-right: 0; }
+  .date { margin-top: 8px; }
+  .link { margin-top: 12px; }
+  .tags { margin-top: 28px; font-size: 14px; }
+}
+/* Too short to pile up: show the folders one after another. */
+@media (max-height: 600px) { .card { position: relative; top: 0; margin-top: 24px; } }
+/* A small phone too, or a long title would leave no room for the picture. */
+@media (max-width: 809px) and (max-height: 760px) { .stack { --body: 620px; } .card { position: relative; top: 0; margin-top: 24px; } }

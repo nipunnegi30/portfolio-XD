@@ -1,0 +1,5 @@
+Only if you want one: a second version of the Project 3 card, for example with illustrations.
+It shows on the Projects page while the mouse is on the card, and never in the case study.
+Any file name works. If there are several, the newest one is used.
+
+Best: the same size as the picture in "project-card" (or in "case-study-hero" if the card uses that one), so they line up.

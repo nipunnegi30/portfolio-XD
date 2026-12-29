@@ -1,0 +1,12 @@
+Drop your images and videos in this folder. They show up on the Playground page.
+
+- The file name becomes the caption, exactly as you type it. "Good weather.jpg" is captioned "Good weather".
+- Rename a file to change its caption, then refresh the site and open the playground again.
+- Images: jpg, png, webp, avif, gif, svg.
+- Videos: mp4 is safest. webm, mov and m4v also work, but not every browser can play every mov.
+- iPhone photos in heic format do not work in browsers. Save them as jpg first.
+- Files are placed in name order. Each one you add takes the place of a placeholder.
+- The board has 8 cards, so only the first 8 files are shown.
+- Everything in here can be seen by anyone once the site is online.
+
+On the live site, new files appear after the next deploy.

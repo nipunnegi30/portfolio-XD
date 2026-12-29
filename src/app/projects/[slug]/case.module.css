@@ -1,36 +1,57 @@
+/* On smaller laptops the reading column gives up some width, so the outline still fits next to it. */
+@media (min-width: 1200px) and (max-width: 1375px) { .case { --read: calc(100vw - 416px); } }
+
 .col { width: 100%; max-width: calc(var(--read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
-.title { margin-top: 40px; max-width: 18ch; }
+.kind { margin-top: 40px; color: var(--text-3); }
+.title { margin-top: 12px; max-width: 18ch; }
 .summary { margin-top: 16px; max-width: 58ch; }
-.sample { margin-top: 24px; display: inline-block; padding: 10px 14px; background: var(--yellow-tint); color: var(--ink); font-size: 14px; }
+.sample { margin-top: 24px; display: inline-block; padding: 10px 14px; background: var(--yellow-tint); color: var(--on-tint); font-size: 14px; }
 .heroFrame { margin-top: 72px; }
 .hero { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
 .meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px 40px; margin-top: 40px; }
 .meta dl { display: flex; flex-wrap: wrap; gap: 20px 48px; }
 .meta dt { font-size: 14px; color: var(--text-3); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
+/* With buttons next to them, the facts share the rest of the row. */
+.meta[data-links] { flex-wrap: nowrap; }
+.meta[data-links] dl { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 20px 32px; }
+.meta[data-links] .links { flex-direction: column; flex-wrap: nowrap; }
 
 .body { width: 100%; max-width: calc(var(--read) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-top: 120px; scroll-margin-top: -32px; }
 .tag { display: inline-block; padding: 5px 8px; background: var(--accent); color: var(--on-accent); }
 .heading { margin-top: 16px; max-width: 20ch; }
+.heading[data-opening] { max-width: 26ch; }
 .intro { margin-top: 14px; max-width: 60ch; }
 .blocks { display: grid; gap: 40px; margin-top: 40px; }
 .blocks > * { min-width: 0; }
+/* A heading stays close to what it introduces. */
+.blocks > [data-block="heading"] + * { margin-top: -16px; }
+.closing { display: grid; gap: 8px; margin-top: 120px; padding-top: 40px; border-top: 1px solid var(--line); }
 
 .nextFrame { margin-top: 120px; background: var(--surface); }
 .next { display: grid; grid-template-columns: 1fr 280px; }
 .next > span:first-child { display: grid; gap: 14px; align-content: center; justify-items: start; padding: 32px; }
-.next:hover { background: var(--surface-2); }
+.next { background: linear-gradient(var(--tint), var(--tint)) 0 0 / 0 100% no-repeat; transition: background-size 0.45s var(--ease), color 0.2s; }
+.next:hover { background-size: 100% 100%; color: var(--on-tint); }
+.next:hover .small { color: inherit; }
 .nextPic { position: relative; min-height: 220px; overflow: hidden; }
 .small { font-size: 14px; color: var(--text-3); }
 
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   /* The outline hangs in the left margin; the reading column stays centred. */
   .body { max-width: none; padding: 0; display: grid; grid-template-columns: 1fr var(--read) 1fr; }
   .body > nav { justify-self: end; width: 160px; margin: 120px 24px 0 0; }
 }
+@media (max-width: 1023px) {
+  .meta[data-links] { flex-direction: column; }
+  .meta[data-links] .links { flex-flow: row wrap; }
+}
 @media (max-width: 809px) {
-  .title { margin-top: 28px; }
+  .kind { margin-top: 28px; }
+  .meta[data-links] dl { grid-template-columns: 1fr; }
+  .closing { margin-top: 80px; }
+  .blocks > [data-block="heading"] + * { margin-top: -8px; }
   .heroFrame { margin-top: 56px; }
   .hero { aspect-ratio: 4 / 3; }
   .section { padding-top: 80px; }

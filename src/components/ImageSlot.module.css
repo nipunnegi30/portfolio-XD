@@ -1,0 +1,12 @@
+/* Behind a see-through picture of screens: a quiet wash of the project's colour with the canvas grid on it. Both follow the theme.
+   A parent can change them with --stage and --stage-lines, and the size of the picture with --zoom. */
+.stage {
+  --wash: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --lines: var(--stage-lines, color-mix(in srgb, var(--accent) 26%, var(--surface)));
+  position: absolute; inset: 0; overflow: hidden;
+  background: linear-gradient(to right, var(--lines) 1px, transparent 1px) 50% 50% / 48px 48px, linear-gradient(to bottom, var(--lines) 1px, transparent 1px) 50% 50% / 48px 48px;
+  background-color: var(--stage, var(--wash));
+  transition: background-color 0.4s var(--ease);
+}
+/* The box is only as high as the picture, so the fade below meets its real edge: a soft shadow would end in a line there. */
+.stage > img { height: auto !important; max-height: 100%; margin: auto; mask-image: linear-gradient(to top, transparent, black 4%); scale: var(--zoom, 1); transition: scale 0.6s var(--ease); }

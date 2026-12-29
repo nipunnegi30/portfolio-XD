@@ -1,0 +1,41 @@
+/* ---------- Talk ---------- */
+.talk { display: grid; grid-template-columns: 1fr 1fr; padding: 260px var(--inset) 0; }
+.buddy { width: 394px; max-width: 100%; margin-left: 126px; }
+.talk > div:last-child { padding: 86px 0 0 12px; }
+.talkTitle { word-spacing: 0; white-space: nowrap; }
+.talk p { max-width: 392px; margin-top: 30px; line-height: 1.400; }
+
+/* ---------- Contact ---------- */
+.contact { position: relative; margin: 136px var(--inset) 150px; }
+.panel { height: 704px; border-radius: 32px; overflow: hidden; }
+.comment { position: absolute; left: 100px; top: -64px; display: grid; grid-template-columns: 48px 1fr; gap: 10px 16px; width: 350px; padding: 16px; border-radius: 16px; background: var(--surface); box-shadow: 0 10px 40px var(--shade); line-height: 1.400; }
+.comment > p { grid-column: 1 / -1; padding-bottom: 10px; border-bottom: 1px solid var(--surface-2); color: var(--text-3); }
+.comment div p + p { margin-top: 4px; }
+.like { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 4px 8px; border: 1px solid var(--blue); border-radius: 3px; background: var(--blue-tint); color: var(--on-tint); }
+.big { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 18px; height: 128px; padding: 0 14px; background: var(--accent); color: var(--on-accent); border: 2px solid var(--ink); }
+.big > span { width: 80px; height: 80px; }
+.big b { padding-top: 0.120em; font-weight: inherit; }
+.big { overflow: hidden; isolation: isolate; transform: translate(var(--mx, 0), var(--my, 0)); transition: transform 0.25s ease-out, scale 0.2s var(--ease); --shape: var(--white); }
+.big > span:last-child { padding: 8px; }
+/* Yellow rolls in from the side the arrows point to. */
+.big::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--yellow); transform: translateX(-101%); transition: transform 0.4s var(--ease); }
+.big:hover::before { transform: none; }
+.big:active { scale: 0.97; }
+
+@media (max-width: 1199px) {
+  .talk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 160px; gap: 32px; align-items: center; }
+  .talkTitle { font-size: min(80px, 8.2vw); }
+  .buddy { margin-inline: auto; }
+  .talk > div:last-child { padding: 0; }
+  .comment { left: 32px; }
+}
+@media (max-width: 809px) {
+  .talk { grid-template-columns: minmax(0, 1fr); padding-top: 112px; }
+  .talkTitle { font-size: min(56px, 14vw); }
+  .buddy { width: 240px; }
+  .contact { margin-block: 128px 72px; }
+  .panel { height: 560px; border-radius: 24px; }
+  .comment { left: 16px; right: 16px; width: auto; }
+  .big { top: 62%; height: 84px; gap: 12px; padding: 0 10px; font-size: 48px; }
+  .big > span { width: 48px; height: 48px; }
+}

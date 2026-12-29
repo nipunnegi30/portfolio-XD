@@ -1,5 +1,62 @@
-.grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px 80px; margin: 64px 0 96px; align-items: start; }
-.side { display: grid; gap: 40px; }
-.side h2 { margin-bottom: 12px; }
-.side ul { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 809px) { .grid { grid-template-columns: 1fr; margin: 32px 0 64px; } }
+.main { padding-bottom: 96px; overflow-x: clip; }
+.board { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px 264px; column-gap: 48px; margin-top: 64px; }
+.part { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* The contact card. The cards next to it share its height. */
+.me { position: relative; flex: 1; display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--accent); }
+.who { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 24px; }
+.name { font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+.me > span:not(:last-child) { display: flex; border-top: 1px solid var(--line); }
+.copy { flex: 1; min-width: 0; min-height: 60px; justify-content: flex-start; gap: 16px; padding: 12px 24px; border: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; word-spacing: 0.12em; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.copy:active { transform: none; }
+.copy > :global(.mono) { flex: none; width: 56px; }
+.copy > svg { margin-left: auto; }
+
+.socials { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 12px; }
+.social { width: 100%; height: 100%; min-height: 88px; justify-content: flex-start; gap: 16px; padding: 12px 20px; border-color: var(--line); }
+/* A pastel fill, so the logos keep their own colours. */
+.social::before { background: var(--tint); }
+.social:hover { color: var(--on-tint); border-color: var(--on-tint); }
+.social img { flex: none; transition: transform 0.35s var(--spring); }
+.social:hover img { transform: rotate(-8deg) scale(1.1); }
+.social > svg { margin-left: auto; }
+.where { display: grid; gap: 4px; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+.where small { opacity: 0.75; font-size: 12px; text-transform: none; }
+
+/* Sticky notes. On a wide screen they are scattered around the cards. */
+.notes { display: contents; }
+.note { position: absolute; z-index: 1; width: 228px; user-select: none; }
+.note[data-held] { z-index: 2; }
+.note:focus-visible { z-index: 2; }
+.paper { height: 100%; min-height: 132px; padding: 20px; font-size: 30px; line-height: 1.1; transition: rotate 0.3s var(--ease), clip-path 0.3s var(--ease), translate 0.3s var(--ease); }
+.paper ul { margin-top: 10px; list-style: "- "; padding-left: 14px; font-size: 26px; }
+.note:nth-child(1) { right: 24px; top: -172px; }
+.note:nth-child(2) { right: 0; top: 72px; width: 236px; }
+.note:nth-child(3) { left: 330px; top: calc(100% + 36px); }
+.note:nth-child(1) .paper { rotate: 5deg; }
+.note:nth-child(2) .paper { rotate: -4deg; }
+.note:nth-child(3) .paper { rotate: -3deg; min-height: 0; }
+.note[data-held] .paper { rotate: 0deg; }
+@media (min-width: 1200px) { .main { padding-bottom: 200px; } }
+
+@media (max-width: 1199px) {
+  .board { grid-template-columns: minmax(0, 1fr) 300px; gap: 56px 32px; margin-top: 56px; }
+  .notes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .note:nth-child(n) { position: relative; inset: auto; width: auto; }
+  .note:nth-child(3) .paper { min-height: 132px; }
+}
+@media (max-width: 809px) {
+  .main { padding-bottom: 64px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 40px; }
+  .part { gap: 16px; }
+  .who { padding: 20px 16px; }
+  .name { font-size: 24px; }
+  /* A little smaller on narrow phones, so the email stays on one line. */
+  .copy { min-height: 64px; padding: 10px 16px; gap: 12px; font-size: clamp(16px, 4.6vw, 18px); }
+  .copy > :global(.mono) { width: 48px; }
+  .social { min-height: 72px; padding: 10px 16px; }
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .paper { padding: 16px; font-size: 26px; }
+  .paper ul { font-size: 24px; }
+  .note:nth-child(2) { grid-row: span 2; }
+}

@@ -1,27 +1,49 @@
-const paths = {
-  home: "M3 11.2 12 3l9 8.2V21h-6.2v-6.4H9.2V21H3z",
-  person: "M12 3a4.6 4.6 0 1 1 0 9.2A4.6 4.6 0 0 1 12 3zM3 21c0-4.4 4-7 9-7s9 2.600 9 7z",
-  layers: "M12 2.500 22 8l-10 5.500L2 8zM4.400 11.600 2 13l10 5.500L22 13l-2.400-1.400L12 15.800z",
-  shapes: "M3 3h8v8H3zM17 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM7 13l4.600 8H2.400zM13 13h8v8h-8z",
-  mail: "M2 4h20l-10 8.200zM2 6.800 12 15l10-8.200V20H2z",
-  sun: "M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM11 1.500h2v4h-2zM11 18.500h2v4h-2zM1.500 11h4v2h-4zM18.500 11h4v2h-4zM3.900 5.300l1.400-1.400 2.800 2.800-1.400 1.400zM15.900 17.300l1.400-1.400 2.800 2.800-1.400 1.400zM18.700 3.900l1.400 1.400-2.800 2.800-1.400-1.400zM6.700 15.900l1.400 1.400-2.800 2.800-1.400-1.400z",
-  moon: "M20.500 14.700A9 9 0 0 1 9.300 3.500a9 9 0 1 0 11.200 11.200z",
-  right: "M4 11h12l-5-5 1.400-1.400L19.800 12l-7.400 7.400L11 18l5-5H4z",
-  left: "M20 11H8l5-5-1.400-1.400L4.200 12l7.400 7.400L13 18l-5-5h12z",
-  out: "M7 6h11v11h-2V9.400L7.400 18 6 16.600 14.600 8H7z",
-  close: "M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400L12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z",
-  copy: "M8 2h13v14h-4v-2h2V4h-9v2H8zM3 8h12v14H3zm2 2v10h8V10z",
-  check: "M9.500 18.500 3 12l1.700-1.700 4.800 4.800L19.300 5.300 21 7z",
-  flip: "M4 5h11.200l-2.600-2.600L14 1l5 5-5 5-1.400-1.400L15.200 7H6v4H4zM20 19H8.800l2.600 2.600L10 23l-5-5 5-5 1.400 1.400L8.800 17H18v-4h2z",
-  frame: "M6 2h2v4h8V2h2v4h4v2h-4v8h4v2h-4v4h-2v-4H8v4H6v-4H2v-2h4V8H2V6h4zm2 6v8h8V8z",
-} as const;
+/** Chunky, round-ended icons from the same family as the stickers in components/stickers. 24 by 24. */
+const line = (d: string, w = 3) => <path d={d} fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+const spokes = (n: number, d: string) => Array.from({ length: n }, (_, i) => <path key={i} d={d} transform={`rotate(${(360 / n) * i} 12 12)`} />);
 
-export type IconName = keyof typeof paths;
+const icons = {
+  /* Pages */
+  home: <path d="M10.4 2.6 2.4 9.8c-1 .9-.4 2.5.9 2.5H4v6.9c0 1.3 1 2.3 2.3 2.3h3.2v-4.6a2.5 2.5 0 0 1 5 0v4.6h3.2c1.3 0 2.3-1 2.3-2.3v-6.9h.7c1.3 0 1.9-1.6.9-2.5l-8-7.2a2.4 2.4 0 0 0-3.2 0z" />,
+  smile: <path fillRule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zM8.7 6.5c-1 0-1.7 1.1-1.7 2.5s.7 2.5 1.7 2.5 1.7-1.1 1.7-2.5-.7-2.5-1.7-2.5zm6.6 0c-1 0-1.7 1.1-1.7 2.5s.7 2.5 1.7 2.5S17 10.4 17 9s-.7-2.5-1.7-2.5zM6 13.5c.5 3.3 2.8 5.5 6 5.5s5.5-2.2 6-5.5z" />,
+  trio: <><circle cx="12" cy="6.8" r="5" /><circle cx="6.3" cy="16.8" r="5" /><circle cx="17.7" cy="16.8" r="5" /></>,
+  pinwheel: <>{spokes(4, "M12 12V1.5c5 0 8 3.7 7.2 7.2-.6 2.6-3.2 3.3-7.2 3.3z")}</>,
+  love: <path fillRule="evenodd" d="M5 2.5h14A3.5 3.5 0 0 1 22.5 6v9a3.5 3.5 0 0 1-3.5 3.5h-4.5L12 22.5l-2.5-4H5A3.5 3.5 0 0 1 1.5 15V6A3.5 3.5 0 0 1 5 2.5zM12 15.5l4-4.1a2.7 2.7 0 0 0-4-3.6 2.7 2.7 0 0 0-4 3.6z" />,
 
+  resume: <path fillRule="evenodd" d="M6 1.5h7.8a3 3 0 0 1 2.1.9l4.2 4.2a3 3 0 0 1 .9 2.1v10.8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-15a3 3 0 0 1 3-3zM9 8.2c-.8 0-1.4.9-1.4 2s.6 2 1.4 2 1.4-.9 1.4-2-.6-2-1.4-2zm6 0c-.8 0-1.4.9-1.4 2s.6 2 1.4 2 1.4-.9 1.4-2-.6-2-1.4-2zM7 14.2c.5 2.9 2.3 4.6 5 4.6s4.5-1.7 5-4.6z" />,
+
+  /* Reactions and labels */
+  heart: <path d="M12 21.2 3.2 12.4a5.7 5.7 0 0 1 0-8c2.3-2.3 6-2.3 8.2 0l.6.6.6-.6c2.3-2.3 6-2.3 8.2 0a5.7 5.7 0 0 1 0 8z" />,
+  thumb: <path d="M9.3 10.2c2.6-2 3.5-4.2 3.3-7.2 0-2.2 3.5-2.5 4.2.2.5 2.2 0 4.3-.8 6h3.8a2.1 2.1 0 0 1 1 3.8 2.1 2.1 0 0 1-.5 3.5 2.1 2.1 0 0 1-1.2 3.3c0 1.7-1 2.7-2.9 2.7h-5.5C6 22.5 2.5 20.3 2.2 16.4c0-3.3 3.4-5 7.1-6.2z" />,
+  bolt: <path d="M15.3 1.3 4.5 13.6h6.2L8.3 22.8 20 10h-6.8z" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />,
+  star: <>{spokes(8, "M10.2 12 12 1.2 13.8 12z")}</>,
+  forward: <path d="M3.5 5.5 12 12l-8.5 6.5zM12 5.5l8.5 6.5-8.5 6.5z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  person: <><circle cx="12" cy="7.3" r="5.3" /><path d="M2.5 22c0-5 4.2-7.8 9.5-7.8s9.5 2.8 9.5 7.8z" stroke="currentColor" strokeLinejoin="round" /></>,
+  folder: <path d="M4 3.5h5.2c.8 0 1.5.3 2 .9L13 6.5h7A2.5 2.5 0 0 1 22.5 9v9a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 18V6A2.5 2.5 0 0 1 4 3.5z" />,
+
+  /* Controls */
+  sun: <><circle cx="12" cy="12" r="5" /><g stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">{spokes(8, "M12 2.3v1.4")}</g></>,
+  moon: <path d="M20.7 15.2A9.3 9.3 0 0 1 8.8 3.3a9.3 9.3 0 1 0 11.9 11.9z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />,
+  right: line("M4 12h15M13 5.5l6.5 6.5-6.5 6.5"),
+  left: line("M20 12H5M11 5.5 4.5 12l6.5 6.5"),
+  down: line("M12 4v15M5.5 13l6.5 6.5 6.5-6.5"),
+  out: line("M6 18 17.5 6.5M8 5.5h10.5V16"),
+  close: line("M5.5 5.5l13 13M18.5 5.5l-13 13"),
+  copy: <><path d="M9 3h9a3 3 0 0 1 3 3v9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /><rect x="3" y="7.5" width="13.5" height="13.5" rx="3" /></>,
+  play: <path d="M7 4.5l12.5 7.5L7 19.5z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />,
+  plus: line("M12 5v14M5 12h14"),
+  minus: line("M5 12h14"),
+  check: line("M4 12.5l5.5 5.5L20 6.5", 3.6),
+  flip: line("M4 11V9a3 3 0 0 1 3-3h12M15.5 2.5 19 6l-3.5 3.5M20 13v2a3 3 0 0 1-3 3H5M8.5 14.5 5 18l3.5 3.5", 2.6),
+};
+
+export type IconName = keyof typeof icons;
+
+/** Arrows fly through when the link or button around them is hovered (globals.css, data-icon). */
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ flex: "none" }}>
-      <path d={paths[name]} />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-icon={name} style={{ flex: "none" }}>
+      <g>{icons[name]}</g>
     </svg>
   );
 }

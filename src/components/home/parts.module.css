@@ -1,0 +1,39 @@
+/* Shared by the home page and About me. :where() keeps these easy to override from a page. */
+.canvas { --inset: 100px; padding-top: var(--nav-h); overflow-x: clip; }
+
+.avatar { position: relative; flex: none; display: block; border-radius: 50%; overflow: hidden; }
+.inline { white-space: nowrap; }
+.glyph, .face { position: relative; display: inline-block; width: 0.8em; height: 0.8em; margin-inline: 0.06em; vertical-align: -0.14em; }
+.face { width: 0.82em; height: 1em; overflow: hidden; vertical-align: -0.2em; }
+.note { position: relative; padding-bottom: 16px; text-align: center; }
+.strokes { position: absolute; left: calc(50% - 42px); bottom: -14px; width: 84px !important; height: 28px !important; }
+:where(.sticker) { position: relative; padding: 15px 20px; background: var(--tint); color: var(--on-tint); line-height: 24px; }
+/* The corner of a note lifts when you touch it. */
+.sticker { --fold: 0px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%); transition: clip-path 0.3s var(--ease), translate 0.3s var(--ease); }
+.sticker::after { content: ""; position: absolute; right: 0; bottom: 0; width: var(--fold); height: var(--fold); background: var(--on-tint); opacity: 0.25; clip-path: polygon(0 0, 100% 0, 0 100%); transition: width 0.3s var(--ease), height 0.3s var(--ease); }
+.sticker:hover { --fold: 22px; translate: 0 -4px; }
+
+.cta { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 9px 0 8px; background: var(--invert); color: var(--on-invert); font-size: 16px; }
+.cta { position: relative; isolation: isolate; transform: translate(var(--mx, 0), var(--my, 0)); transition: color 0.2s, transform 0.25s ease-out; }
+.cta > span { width: 40px; height: 40px; padding: 9px; --shape: var(--ink); }
+/* The blue tile spreads until it covers the button. */
+.cta::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--blue); clip-path: inset(8px calc(100% - 48px) 8px 8px); transition: clip-path 0.35s var(--ease); }
+.cta:hover { color: var(--ink); }
+.cta:hover::before { clip-path: inset(0); }
+.cta:active { scale: 0.97; }
+
+:where(.pill) { position: absolute; height: 46px; padding: 0 24px; border-radius: 0 23px 23px 23px; }
+.pill { display: flex; align-items: center; white-space: nowrap; background: var(--accent); color: var(--on-accent); border: 2px solid var(--ink); font-size: 16px; animation: drift 7s ease-in-out infinite; }
+.pill svg { position: absolute; top: -26px; left: -24px; width: 30px; height: 30px; --shape: var(--accent); }
+.pill:hover { animation-play-state: paused; }
+/* Moves the way a person moves a mouse: a short glide, then a pause. It never tilts. */
+@keyframes drift { 0%, 12%, 100% { transform: none; } 28%, 42% { transform: translate(14px, -9px); } 58%, 70% { transform: translate(5px, 8px); } 84%, 90% { transform: translate(-7px, 3px); } }
+
+:where(.polaroid) { position: absolute; width: 166px; }
+.polaroid { padding: 8px 8px 6px; background: var(--white); color: var(--ink); box-shadow: 0 10px 30px var(--shade); transition: transform 0.35s var(--ease); }
+.polaroid > span { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
+.polaroid figcaption { font-size: 26px; padding-top: 6px; text-align: center; }
+.polaroid:hover { transform: rotate(0deg) scale(1.060); }
+
+@media (max-width: 1199px) { .canvas { --inset: var(--gutter); } }
+@media (max-width: 809px) { :where(.pill) { height: 40px; padding: 0 14px; } .pill { font-size: 13px; } }

@@ -4,10 +4,17 @@
   --yellow: #ecb22e;
   --green: #2fbc81;
   --pink: #e01e5a;
-  --blue-tint: #a4e5f8;
-  --yellow-tint: #f5dda1;
-  --green-tint: #a1dfc5;
-  --pink-tint: #fabed1;
+  /* Only for the navigation bar, which needs six colours. */
+  --violet: #a488f2;
+  --orange: #f58a4b;
+  /* Pastels. They never change, so drawings use them directly. */
+  --blue-pastel: #a4e5f8;
+  --yellow-pastel: #f5dda1;
+  --green-pastel: #a1dfc5;
+  --pink-pastel: #fabed1;
+  --violet-pastel: #dbcffb;
+  --orange-pastel: #fcd0b5;
+  --brown: #4f2c2a;
   --ink: #111212;
   --white: #ffffff;
   --footer-line: #767777;
@@ -25,19 +32,34 @@
   --footer: #111212;
   --invert: #111212;
   --on-invert: #ffffff;
+  /* Panels, cards, notes and labels: pastel in the light theme, a deep version of the same colour in the dark one. Text on them is --on-tint. */
+  --blue-tint: var(--blue-pastel);
+  --yellow-tint: var(--yellow-pastel);
+  --green-tint: var(--green-pastel);
+  --pink-tint: var(--pink-pastel);
+  --violet-tint: var(--violet-pastel);
+  --orange-tint: var(--orange-pastel);
+  --on-tint: #111212;
+  --shade: rgb(17 18 18 / 0.12); /* Only for the paper photos and the comment card on the home page. */
   color-scheme: light;
+
+  /* The triangular mouse pointer: blue, and yellow over anything you can click. Same shape as the "cursor" sticker. */
+  --pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 100 100'%3E%3Cpath d='M15 10L89 37q8 4 0 8L57 56 45 89q-4 8-8 0L10 16q-2-8 5-6z' fill='%2336c5f0' stroke='%23111212' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+  --pointer-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 100 100'%3E%3Cpath d='M15 10L89 37q8 4 0 8L57 56 45 89q-4 8-8 0L10 16q-2-8 5-6z' fill='%23ecb22e' stroke='%23111212' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
 
   /* Accent defaults to blue. Set data-accent on any wrapper to change it. */
   --accent: var(--blue);
   --tint: var(--blue-tint);
+  --pastel: var(--blue-pastel);
   --on-accent: var(--ink);
 
   --wide: 1240px;
   --read: 960px;
   --gutter: 40px;
-  --nav-h: 56px;
+  --nav-h: 48px;
   --grid-size: 100px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.5, 0.64, 1);
 }
 [data-theme="dark"] {
   --canvas: #111212;
@@ -51,20 +73,48 @@
   --footer: #1c1c1c;
   --invert: #ffffff;
   --on-invert: #111212;
+  --blue-tint: #0c3f50;
+  --yellow-tint: #5c3e08;
+  --green-tint: #0f4431;
+  --pink-tint: #571329;
+  --violet-tint: #352a5c;
+  --orange-tint: #55290f;
+  --on-tint: #ffffff;
+  --shade: rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
-[data-accent="blue"] { --accent: var(--blue); --tint: var(--blue-tint); --on-accent: var(--ink); }
-[data-accent="yellow"] { --accent: var(--yellow); --tint: var(--yellow-tint); --on-accent: var(--ink); }
-[data-accent="green"] { --accent: var(--green); --tint: var(--green-tint); --on-accent: var(--ink); }
-[data-accent="pink"] { --accent: var(--pink); --tint: var(--pink-tint); --on-accent: var(--white); }
+[data-accent="blue"] { --accent: var(--blue); --tint: var(--blue-tint); --pastel: var(--blue-pastel); --on-accent: var(--ink); }
+[data-accent="yellow"] { --accent: var(--yellow); --tint: var(--yellow-tint); --pastel: var(--yellow-pastel); --on-accent: var(--ink); }
+[data-accent="green"] { --accent: var(--green); --tint: var(--green-tint); --pastel: var(--green-pastel); --on-accent: var(--ink); }
+[data-accent="pink"] { --accent: var(--pink); --tint: var(--pink-tint); --pastel: var(--pink-pastel); --on-accent: var(--white); }
+[data-accent="violet"] { --accent: var(--violet); --tint: var(--violet-tint); --pastel: var(--violet-pastel); --on-accent: var(--ink); }
+[data-accent="orange"] { --accent: var(--orange); --tint: var(--orange-tint); --pastel: var(--orange-pastel); --on-accent: var(--ink); }
+/* The companies under Work experience, sampled from their logos (public/company-logos). The row is a tint of the logo's background, the dates wear its ink.
+   Maropost: navy on white. Farmart: its cream against its teal, nearly opposite on the colour wheel. Per Annum: black with a mint spark. Upfront and eClerx: one hue, light to strong.
+   In the dark theme the pair swaps places: a deep row, a bright label. A company without a line here is blue. */
+[data-brand="maropost"] { --tint: #d5dded; --accent: #1d2533; --on-accent: #ffffff; }
+[data-brand="farmart"] { --tint: #e6dac6; --accent: #194d4e; --on-accent: #f5f0ea; }
+[data-brand="per annum"] { --tint: #dfe5e1; --accent: #000000; --on-accent: #5ae387; }
+[data-brand="upfront"] { --tint: #c5ead6; --accent: #3ab775; --on-accent: #111212; }
+[data-brand="eclerx"] { --tint: #cbe3fd; --accent: #0867c8; --on-accent: #ffffff; }
+[data-theme="dark"] [data-brand="maropost"] { --tint: #202b40; --accent: #ffffff; --on-accent: #1d2533; }
+[data-theme="dark"] [data-brand="farmart"] { --tint: #153c3d; --accent: #f5f0ea; --on-accent: #194d4e; }
+[data-theme="dark"] [data-brand="per annum"] { --tint: #2b302d; --accent: #5ae387; --on-accent: #000000; }
+[data-theme="dark"] [data-brand="upfront"] { --tint: #124a2d; --accent: #3ab775; --on-accent: #111212; }
+[data-theme="dark"] [data-brand="eclerx"] { --tint: #0b3768; --accent: #ffffff; --on-accent: #0867c8; }
+/* A whole card in its accent colour: the full accent in the light theme, the deep version in the dark one. Labels on it are the other way round, so they always stand out. */
+:root, [data-accent], [data-ink] { --panel: var(--accent); --on-panel: var(--on-accent); --label: var(--on-accent); --on-label: var(--accent); }
+[data-theme="dark"], [data-theme="dark"] :is([data-accent], [data-ink]) { --panel: var(--tint); --on-panel: var(--on-tint); --label: var(--accent); --on-label: var(--on-accent); }
 
 @media (max-width: 1199px) { :root { --gutter: 32px; } }
 @media (max-width: 809px) { :root { --gutter: 16px; --grid-size: 80px; } }
 
+/* Shared styles sit in a layer, so a component's own CSS always wins. Without it the winner depends on load order, which differs between dev and build. */
+@layer shared {
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 32px); }
+html { cursor: var(--pointer); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 32px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   background-color: var(--canvas);
@@ -83,7 +133,8 @@ body {
 }
 img, svg { display: block; max-width: 100%; }
 button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; }
-button { background: none; border: 0; padding: 0; cursor: pointer; }
+button { background: none; border: 0; padding: 0; }
+a[href], button { cursor: var(--pointer-link); }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; padding: 0; }
 h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
@@ -151,17 +202,45 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 44px; padding: 0 18px; white-space: nowrap;
   background: var(--surface); color: var(--text); border: 1px solid var(--text);
-  transition: background-color 0.15s, color 0.15s;
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
 }
-.btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+/* The accent fills the button from the bottom. */
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.28s var(--ease); }
+.btn:hover { color: var(--on-accent); border-color: var(--accent); }
+.btn:hover::before { transform: none; }
+.btn:active { transform: scale(0.96); }
 .btn-solid { background: var(--invert); color: var(--on-invert); border-color: var(--invert); }
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.link:hover { text-decoration-thickness: 2px; }
+.link { transition: text-underline-offset 0.2s var(--ease); }
+.link:hover { text-decoration-thickness: 2px; text-underline-offset: 7px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
+}
+
+/* ---------- Motion. Entrances are explained in components/motion/Arrivals.tsx ---------- */
+[data-in="pop"][data-state="wait"] { scale: 0; }
+[data-in="pop"][data-state="go"] { animation: press-on 0.55s var(--spring) both; animation-delay: calc(var(--i, 0) * 55ms); }
+[data-in="marquee"][data-state="wait"] { clip-path: inset(-20px 100% 100% -20px); }
+[data-in="marquee"][data-state="go"] { animation: marquee 0.8s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes press-on { from { scale: 0; rotate: -24deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes marquee { from { clip-path: inset(-20px 100% 100% -20px); } to { clip-path: inset(-140px); } }
+@media print { [data-state="wait"], [data-state="wait"] * { scale: none !important; clip-path: none !important; transform: none !important; } }
+
+/* Arrows leave one side of their icon and come back in from the other. */
+:is(a, button):hover [data-icon="right"] g { --fx: 24px; animation: fly 0.4s var(--ease); }
+:is(a, button):hover [data-icon="left"] g { --fx: -24px; animation: fly 0.4s var(--ease); }
+:is(a, button):hover [data-icon="out"] g { --fx: 24px; --fy: -24px; animation: fly 0.4s var(--ease); }
+:is(a, button):hover [data-icon="down"] g { --fy: 24px; animation: fly 0.4s var(--ease); }
+@keyframes fly {
+  49% { transform: translate(var(--fx, 0), var(--fy, 0)); }
+  50% { transform: translate(calc(var(--fx, 0px) * -1), calc(var(--fy, 0px) * -1)); }
+}
+
+::view-transition { pointer-events: none; }
 /* The new theme spreads out from the toggle. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html.theme-change::view-transition-new(root) { animation: theme-spread 0.5s var(--ease); }
@@ -170,6 +249,6 @@ html.theme-change::view-transition-new(root) { animation: theme-spread 0.5s var(
   to { clip-path: circle(150vmax at var(--tx, 100%) var(--ty, 0)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  html.theme-change::view-transition-new(root) { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html.theme-change::view-transition-new(root), ::view-transition-group(*), ::view-transition-old(*) { animation: none; }
 }

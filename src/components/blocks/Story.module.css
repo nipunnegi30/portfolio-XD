@@ -1,0 +1,87 @@
+.strong { font-weight: 600; color: var(--text); }
+.lead { margin-top: 10px; max-width: 60ch; }
+.note { margin-top: 20px; font-size: 14px; color: var(--text-3); max-width: 75ch; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 12px; font-size: 14px; color: var(--text-3); }
+
+/* A new part of the same section. */
+.part { margin-top: 32px; padding-top: 40px; border-top: 1px solid var(--line); }
+.big { font-size: 32px; line-height: 1.2; letter-spacing: -0.03em; }
+
+.tag { display: inline-block; padding: 5px 8px; border: 1px solid var(--line); color: var(--text-2); }
+.tag[data-on] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* A screen that can be opened. */
+.shot { position: relative; display: block; width: 100%; overflow: hidden; background: var(--surface-2); }
+.shot::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); transition: border-color 0.2s, border-width 0.2s; }
+.shot:is(:hover, :focus-visible)::after { border: 3px solid var(--accent); }
+.shot:focus-visible { outline-offset: 2px; z-index: 1; }
+
+.steps { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 28px 14px; margin-top: 20px; }
+.steps > li { display: flex; flex-direction: column; align-items: flex-start; }
+.steps[data-now] .shot::after { border-color: var(--accent); }
+.square { aspect-ratio: 1; margin-bottom: 12px; }
+.step { line-height: 1.35; margin-bottom: 8px; }
+.steps[data-now] .step { font-size: 18px; margin-bottom: 4px; }
+
+.funnel { padding: 32px; background: var(--surface); border: 1px solid var(--line); }
+.funnel ol { margin-top: 24px; }
+.funnel li { display: grid; grid-template-columns: 220px minmax(0, 1fr) 48px; align-items: center; gap: 4px 20px; padding: 7px 0; }
+.track { height: 20px; background: var(--surface-2); }
+.track > span { display: block; height: 100%; background: var(--accent); }
+.value { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.cards { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 14px; }
+.cards > li { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+.body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; }
+.body > .tag { margin-bottom: 14px; }
+.name { font-size: 22px; line-height: 1.25; letter-spacing: -0.025em; }
+.text { color: var(--text-2); }
+.name + .text { margin-top: 8px; }
+.body dl { width: 100%; margin-top: auto; padding-top: 18px; }
+.body dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 6px 0; line-height: 1.45; }
+.body dl > div:first-child { padding-top: 14px; border-top: 1px solid var(--line); }
+.body dd { margin: 0; color: var(--text-2); }
+/* The strips of cards in one row start at the same height. */
+.cards > li:has(> .then) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.then { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--tint); color: var(--on-tint); }
+.top { aspect-ratio: 8 / 5; }
+.top::after { border-width: 0 0 1px; }
+.strip { aspect-ratio: var(--ratio); margin-top: 18px; }
+
+/* The chosen one. Without a screen the whole card takes the colour, with a screen only its frame does. */
+.cards > li[data-picked] { border: 2px solid var(--accent); }
+.cards > li[data-picked="tint"] { background: var(--tint); }
+.cards > li[data-picked="tint"] :is(.name, .text, dt, dd) { color: var(--on-tint); }
+.cards > li[data-picked="tint"] dl > div:first-child { border-color: var(--on-tint); }
+
+/* Without boxes. */
+.cards[data-plain] { gap: 32px; }
+.cards[data-plain] > li { background: none; border: 0; border-top: 1px solid var(--line); }
+.cards[data-plain] .body { padding: 20px 0 0; }
+
+@media (max-width: 1023px) {
+  .steps { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); }
+}
+@media (max-width: 809px) {
+  .part { margin-top: 16px; padding-top: 32px; }
+  .big { font-size: 26px; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards[data-plain] { gap: 24px; }
+  .body { padding: 20px 16px; }
+  .cards[data-plain] .body { padding: 16px 0 0; }
+  .then { padding: 14px 16px; }
+  .name { font-size: 20px; }
+  .funnel { padding: 24px 16px; }
+  .funnel li { grid-template-columns: minmax(0, 1fr) auto; }
+  .track { grid-row: 2; grid-column: 1 / -1; height: 16px; }
+  /* A wide strip would be too small to read, so this shows its end, where the difference is. */
+  .strip { aspect-ratio: 3.4; }
+  .strip > img { object-position: 100% 50%; }
+  /* The new steps go one under the other, with the words next to the screen. */
+  .steps[data-now] { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .steps[data-now] > li { display: grid; grid-template-columns: 5fr 6fr; column-gap: 16px; }
+  .steps[data-now] .square { grid-row: span 2; margin: 0; }
+  .steps[data-now] .step { align-self: end; }
+  .steps[data-now] .step + p { align-self: start; }
+}

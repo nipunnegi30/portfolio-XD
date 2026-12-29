@@ -21,7 +21,7 @@ export function Gallery({ pictures, caption }: { pictures: Picture[]; caption: s
     <figure>
       <div className={s.grid} data-count={Math.min(pictures.length, 5)}>
         {pictures.map((p, i) => (
-          <button key={i} type="button" className={s.cell} onClick={() => setOpen(i)} aria-label={`Enlarge: ${p.alt}`}>
+          <button key={i} type="button" className={s.cell} data-play data-cursor-label="Zoom" onClick={() => setOpen(i)} aria-label={`Enlarge: ${p.alt}`}>
             <ImageSlot picture={p} sizes={i === 0 ? "(max-width: 809px) 100vw, 480px" : "(max-width: 809px) 50vw, 240px"} />
           </button>
         ))}

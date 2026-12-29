@@ -1,0 +1,78 @@
+/* When it shows is explained in Preloader.tsx. Timeline: the count runs until 2.7s, rests, and at --lift the curtain goes up. The last sheet is gone after 3.9s: keep the whole thing under 4. */
+@property --fill { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --count { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --drift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.preloader { display: none; }
+:global(:root[data-loading]) .preloader { --lift: 2.9s; --run: 2.65s 0.05s cubic-bezier(0.4, 0.1, 0.5, 0.95) both; --curtain: cubic-bezier(0.76, 0, 0.24, 1); position: fixed; inset: 0; z-index: 55; display: block; overflow: hidden; pointer-events: none; }
+/* Opened in a background tab, it waits until someone is looking. */
+:global(:root[data-loading="hold"]) .preloader * { animation-play-state: paused !important; }
+
+/* Two sheets. The coloured one leaves a moment later, so there is an edge to follow over a page of the same white or black. */
+.sheet, .under { position: absolute; inset: 0; pointer-events: auto; animation: lift 0.9s var(--lift) var(--curtain) both; }
+.sheet { background: var(--canvas); user-select: none; -webkit-user-select: none; touch-action: none; }
+.under { background: var(--accent); animation-delay: calc(var(--lift) + 0.1s); }
+@keyframes lift { to { transform: translateY(-101%); } }
+
+.content { position: absolute; inset: auto 0 0; padding: 0 var(--gutter) 36px; animation: leave 0.4s calc(var(--lift) + 0.080s) linear both; }
+@keyframes leave { to { opacity: 0; } }
+
+/* The grid of the page, drawn from the bottom up at the pace of the count. */
+.grid {
+  position: absolute; inset: 0; clip-path: inset(calc((100 - var(--fill)) * 1%) 0 0); animation: fill var(--run);
+  background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size), linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size);
+}
+/* Two lines that cross at the mouse. */
+.guides { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s; }
+.sheet[data-guides] .guides { opacity: 1; }
+.guides::before, .guides::after { content: ""; position: absolute; background: var(--accent); }
+.guides::before { inset: 0 auto 0 0; width: 1px; transform: translateX(var(--x, 0)); }
+.guides::after { inset: 0 0 auto; height: 1px; transform: translateY(var(--y, 0)); }
+/* A frame someone drew. */
+.box { position: absolute; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.hint { position: absolute; top: 28px; left: var(--gutter); font-size: 14px; line-height: 20px; color: var(--text-3); animation: leave 0.4s calc(var(--lift) + 0.080s) linear both; }
+
+/* The number as a selected object. The outline follows it from one digit to three. */
+.object { position: relative; width: fit-content; }
+.picked { position: absolute; inset: 7% -14px 0; border: 2px solid var(--accent); }
+
+/* The digits twice, on top of each other: a pale copy, and a dark one cut off by a wave that rises with the count. */
+.number {
+  display: grid; justify-content: start; margin-left: -0.045em;
+  font-size: min(200px, 13.200vw); font-weight: 700; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;
+  animation: fill var(--run);
+}
+@keyframes fill { from { --fill: 0; --count: 0; } to { --fill: 100; --count: 100; } }
+.number > span { grid-area: 1 / 1; }
+.number > span::before { counter-reset: count var(--count); content: counter(count) "%"; }
+.empty { color: color-mix(in srgb, var(--text) 11%, var(--canvas)); }
+.full {
+  --length: 1.150em; --height: 0.090em; --level: calc((0.880 - var(--fill) * 0.0084) * 1em);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q25-10 50 10T100 10V24H0z'/%3E%3C/svg%3E");
+  color: var(--text);
+  mask: var(--wave) var(--drift) var(--level) / var(--length) var(--height) repeat-x, linear-gradient(black, black) 0 calc(var(--level) + var(--height) * 0.850) / 100% 200% no-repeat;
+  animation: flow 2.4s linear infinite;
+}
+@keyframes flow { to { --drift: -1.150em; } }
+
+.foot { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 20px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+.word { display: grid; }
+.word > span { grid-area: 1 / 1; }
+/* --fill is out of 100. Opacity stops at 0 and 1 by itself, so these two swap at 70. */
+.word > span:first-child { opacity: calc(70 - var(--fill)); }
+.word > span:last-child { opacity: calc(var(--fill) - 70); }
+.foot { animation: fill var(--run); }
+.skip { justify-self: end; display: flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -12px; transition: color 0.2s; }
+.skip:hover { color: var(--text); }
+.skip kbd { padding: 0 6px; border: 1px solid currentColor; font: inherit; font-size: 12px; line-height: 18px; }
+
+@media (max-width: 809px) {
+  .content { padding-bottom: 24px; }
+  .hint { top: 20px; font-size: 13px; }
+  .picked { inset-inline: -8px; }
+  .number { font-size: 27vw; }
+  .foot { font-size: 13px; }
+}
+/* A key to press means nothing without a keyboard. */
+@media (hover: none) { .skip kbd { display: none; } }
+@media print { .preloader { display: none !important; } }

@@ -1,0 +1,14 @@
+Drop photos of yourself in this folder. They replace the grey person on the site.
+
+Name them like this. jpg, png and webp all work.
+
+- nav.jpg          the round photo in the navigation bar, and the small one everywhere else
+- home-left.jpg    next to your name on the home page, left
+- home-right.jpg   next to your name on the home page, right
+
+- Photos with other names also work. They fill the places that are left, in name order.
+- If you add only one photo, it is used in all the places until you add more.
+- They are shown small and round. A photo where your face fills most of the picture works best.
+- iPhone photos in heic format do not work in browsers. Save them as jpg first.
+- Refresh the site to see a change. A refresh starts at the home page, so open the page again. On the live site it appears after the next deploy.
+- Everything in here can be seen by anyone once the site is online.

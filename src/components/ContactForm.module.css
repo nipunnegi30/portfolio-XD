@@ -1,7 +1,0 @@
-.form { display: grid; justify-items: start; padding: 32px; background: var(--yellow-tint); color: var(--ink); }
-.form label { margin-bottom: 8px; }
-.form input, .form textarea { width: 100%; padding: 12px 14px; margin-bottom: 20px; background: var(--white); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; resize: vertical; font-size: 16px; }
-.form :focus-visible { outline-color: var(--ink); }
-.form button { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.error { margin: -8px 0 16px; padding: 8px 12px; background: var(--pink); color: var(--white); }
-@media (max-width: 809px) { .form { padding: 24px 20px; } }

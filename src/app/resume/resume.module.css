@@ -1,0 +1,34 @@
+.head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.drawing { flex: none; width: 220px; margin-block: -48px; rotate: 8deg; }
+.sheet { position: relative; margin: 72px 0 96px; background: var(--surface); border: 2px solid var(--accent); }
+.top, .row { padding: 40px; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px; }
+.top .lead { margin-top: 8px; }
+/* Email, phone and profiles, on a row of their own. */
+.reach { flex: 1 0 100%; min-width: 0; }
+.reach, .reach > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.reach button { text-align: left; white-space: normal; }
+.missing { display: flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px dashed var(--text-3); color: var(--text-2); }
+.row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px 40px; border-top: 1px solid var(--line); }
+.row ol { display: grid; gap: 32px; }
+.row ol > li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 8px 24px; }
+.row ol p { color: var(--text-2); max-width: 60ch; }
+.dates { padding-top: 7px; }
+.skills { display: grid; gap: 24px; }
+.skills > li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 24px; }
+.skills h3 { padding-top: 5px; font-size: 16px; line-height: 24px; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills ul li { padding: 8px 10px; background: var(--tint); color: var(--on-tint); }
+@media (max-width: 1199px) {
+  .drawing { width: 160px; margin-block: -24px; }
+  .row { grid-template-columns: 1fr; }
+}
+@media (max-width: 809px) {
+  .head { gap: 12px; }
+  /* It gives way on a narrow phone, so the page never gets wider than the screen. */
+  .drawing { flex: 0 1 88px; margin-block: 0; }
+  .sheet { margin: 40px 0 64px; }
+  .top, .row { padding: 24px 20px; }
+  .row ol > li, .skills > li { grid-template-columns: 1fr; }
+}
+@media print { .drawing { display: none; } }

@@ -1,0 +1,16 @@
+Each project has its own folder here (project-1, project-2, project-3), and in it:
+
+- case-study-hero    the big picture at the top of the case study (best 2000 x 1125)
+- project-card       the picture on its card, on the Projects page and in Featured works on the home page (best 1800 x 1200)
+- hover              if you want one: a second version of the card, shown while the mouse is on it
+
+Paste a picture into the right folder. Any file name works, and the newest one is used.
+If you add only a hero or only a card picture, it is used in both places. With neither, a drawing is shown.
+
+Good to know
+- png, webp, jpg, svg and gif all work.
+- A see-through picture (png or webp) is shown whole, on a quiet background that follows the light and dark theme.
+  Any other picture fills the space, so the edges are cut a little if the size is different.
+- Refresh the site to see a change. A refresh starts at the home page, so open the page again. On the live site it appears after the next deploy.
+- project-1 also has a "screens" folder with the screens inside the case study. To change one, save the new picture under the same name.
+- Everything in here can be seen by anyone once the site is online.

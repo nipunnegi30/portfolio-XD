@@ -1,0 +1,18 @@
+/* Backgrounds and stand-ins follow the theme, so a picture never glares on a dark page. What is drawn on them keeps its colours. */
+.art { --ground: var(--accent); --soft: var(--pastel); --paper: var(--white); --burst: var(--white); --sketch: var(--ink); }
+:global([data-theme="dark"]) .art { --ground: var(--tint); --soft: var(--tint); --paper: var(--tint); --burst: var(--accent); --sketch: var(--text-3); }
+
+/* Drawings move only while the thing they belong to is hovered (data-play). */
+.art :is(.spin, .beat, .rock, .tap, .go, .wave) { transform-box: fill-box; transform-origin: center; }
+[data-play]:hover .spin { animation: spin 1s var(--spring); }
+[data-play]:hover .beat { animation: beat 0.8s ease-in-out; }
+[data-play]:hover .rock { animation: rock 0.8s ease-in-out; }
+[data-play]:hover .tap { animation: tap 0.8s ease-in-out; }
+[data-play]:hover .go { animation: go 0.8s ease-in-out; }
+[data-play]:hover .wave { animation: wave 1s ease-in-out; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes beat { 0%, 100% { transform: none; } 35% { transform: scale(1.09); } 65% { transform: scale(0.97); } }
+@keyframes rock { 0%, 100% { transform: none; } 25% { transform: rotate(-10deg); } 60% { transform: rotate(8deg); } }
+@keyframes tap { 0%, 100% { transform: none; } 45% { transform: translate(-26px, -34px); } }
+@keyframes go { 0%, 100% { transform: none; } 45% { transform: translateX(60px); } }
+@keyframes wave { 0%, 100% { transform: none; } 30% { transform: rotate(-7deg); } 70% { transform: rotate(6deg); } }

@@ -1,0 +1,17 @@
+Drop the company logos in this folder. Each one shows up next to its company under Work experience on the About me page.
+
+Put the company in the file name. svg, png, webp and jpg all work.
+
+- maropost.png
+- farmart.png
+- per-annum.png
+- upfront.png
+- eclerx.png
+
+- Capital letters, spaces and extra words do not matter: "Upfront Healthcare logo.png" works too.
+- They are shown small, in a tile that is 3 wide and 2 high. A picture of 600 x 400 or more in that shape fills it, with its own background.
+- Any other shape is shown whole, on white.
+- Until a logo is added, the grey drawing stays.
+- Two files for one company: the newest is used.
+- Refresh the site to see a change. A refresh starts at the home page, so open the page again. On the live site it appears after the next deploy.
+- Everything in here can be seen by anyone once the site is online.

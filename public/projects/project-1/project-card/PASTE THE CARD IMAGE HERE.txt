@@ -1,0 +1,5 @@
+Paste the picture for the Project 1 card on the Projects page in this folder.
+Any file name works. If there are several, the newest one is used.
+
+Best size: 1800 x 1200 (3:2), png, webp or jpg.
+While this folder is empty, the card shows the picture from "case-study-hero".

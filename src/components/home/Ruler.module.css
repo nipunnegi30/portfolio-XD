@@ -1,0 +1,4 @@
+.ruler { position: relative; height: 40px; overflow: hidden; background: var(--canvas); border-bottom: 1px solid var(--line); --shift: 0px; }
+.end { background: none; border: 0; }
+.track { position: absolute; top: 0; left: -500px; width: 3600px; height: 100%; transform: translateX(var(--shift)); transition: transform 0.25s ease-out; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 50px) 0 0 / 100% 10px no-repeat; }
+.track span { position: absolute; top: 16px; translate: -50% 0; font-size: 11px; font-weight: 700; line-height: 14px; color: var(--text-3); }

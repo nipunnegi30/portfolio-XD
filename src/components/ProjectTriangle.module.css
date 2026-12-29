@@ -1,0 +1,58 @@
+.grid { --gap: 80px; --drop: 128px; display: grid; grid-template-columns: 1fr 1fr; gap: var(--drop) var(--gap); margin: 72px 0 40px; }
+.grid > li { position: relative; min-width: 0; }
+/* The odd one out sits in the middle, the same width as the others. */
+.grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--gap) / 2); }
+
+.card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--surface); outline: 1px solid var(--line); border: 2px solid transparent; transition: border-color 0.2s; }
+.card > :global(span[class*="handles"]) i { scale: 0; transition: scale 0.25s var(--spring); }
+.card:is(:hover, :focus-visible) { border-color: var(--accent); }
+.card:is(:hover, :focus-visible) > :global(span[class*="handles"]) i { scale: 1; }
+.card:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.label { position: absolute; left: -2px; bottom: 100%; margin-bottom: 8px; padding: 4px 6px; background: var(--accent); color: var(--on-accent); }
+
+.pic { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.pic > span { position: absolute; inset: 0; transition: transform 0.6s var(--ease); }
+.card:hover .pic:not([data-clear]) > span { transform: scale(1.05); }
+/* A see-through cover grows on its background. The background takes the colour of the whole card. */
+.pic[data-clear] { --zoom: 0.93; }
+.card:is(:hover, :focus-visible) .pic[data-clear] { --zoom: 1.05; }
+.card:is(:hover, :focus-visible) .pic[data-clear] { --stage: var(--panel); --stage-lines: color-mix(in srgb, var(--on-panel) 10%, var(--panel)); }
+/* The cover's second version lies on top of the first and fades in. */
+.pic > .swap { opacity: 0; transition: opacity 0.25s; }
+.card:is(:hover, :focus-visible) .swap { opacity: 1; }
+.pic[data-clear] > .swap > img { transition: scale 0.6s var(--ease); }
+.card:is(:hover, :focus-visible) .pic[data-clear] > .swap > img { scale: 1.05; }
+
+/* The project's colour rises behind the words while the card is selected. */
+.text { position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px 24px; transition: color 0.2s; }
+.text::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--panel); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.4s var(--ease); }
+.card:is(:hover, :focus-visible) .text { color: var(--on-panel); }
+.card:is(:hover, :focus-visible) .text::before { transform: none; }
+.name { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -0.03em; }
+.summary { margin: 14px 0 24px; max-width: 32em; line-height: 1.45; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.meta > span { padding: 5px 8px; background: var(--tint); color: var(--on-tint); transition: background-color 0.2s, color 0.2s; }
+/* On the deep panel the tags take the bright colour, or they would vanish into it. */
+:global([data-theme="dark"]) .card:is(:hover, :focus-visible) .meta > span { background: var(--label); color: var(--on-label); }
+.go { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 24px; padding-top: 16px; border-top: 1px solid currentColor; font-size: 16px; }
+.card:hover .go :global([data-icon]) { scale: 1.3; }
+.go :global([data-icon]) { transition: scale 0.25s var(--spring); }
+
+/* Lines run from under the two top cards to the sides of the middle one. */
+.wire { display: none; }
+@media (min-width: 810px) {
+  .grid > li:last-child:nth-child(odd) .wire { display: block; }
+  .wire::before, .wire::after { content: ""; position: absolute; top: calc(var(--drop) * -1); width: calc(var(--gap) / 2); height: calc(var(--drop) + 170px); border: solid var(--text); border-width: 0 0 2px 2px; }
+  .wire::before { right: 100%; }
+  .wire::after { left: 100%; transform: scaleX(-1); }
+  .wire[data-state="wait"]::before, .wire[data-state="wait"]::after { clip-path: inset(0 0 100% 0); }
+  .wire[data-state="go"]::before, .wire[data-state="go"]::after { animation: run 0.9s ease-in-out both; }
+}
+@keyframes run { from { clip-path: inset(0 100% 100% 0); } 75% { clip-path: inset(0 80% 0 0); } to { clip-path: inset(0); } }
+
+@media (max-width: 1199px) { .grid { --gap: 40px; --drop: 104px; } }
+@media (max-width: 809px) {
+  .grid { --drop: 64px; grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
+  .grid > li:last-child:nth-child(odd) { width: 100%; }
+  .text { padding: 24px 16px 16px; }
+}

@@ -1,0 +1,20 @@
+.rulers { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; color: var(--text-3); font-size: 11px; font-weight: 700; line-height: 14px; }
+.x, .y { position: absolute; background: var(--canvas); }
+.x { inset: 0 0 auto; height: var(--ruler); border-bottom: 1px solid var(--line); }
+.y { inset: 0 auto 0 0; width: var(--ruler); border-right: 1px solid var(--line); }
+/* The ticks repeat, so they never run out. */
+.x::before, .y::before { content: ""; position: absolute; inset: 0; }
+.x::before { background: linear-gradient(to right, var(--line) 1px, transparent 1px) var(--x) 0 / var(--tick) 8px repeat-x; }
+.y::before { background: linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 var(--y) / 8px var(--tick) repeat-y; }
+.x span { position: absolute; top: 12px; translate: -50% 0; }
+.y span { position: absolute; left: 12px; translate: 0 -50%; writing-mode: vertical-rl; rotate: 180deg; }
+/* Where the mouse is. */
+.x i, .y i { position: absolute; background: var(--blue); }
+.x i { left: var(--mx, -10px); top: 0; width: 2px; height: 100%; }
+.y i { top: var(--my, -10px); left: 0; height: 2px; width: 100%; }
+.corner { position: absolute; left: 0; top: 0; width: var(--ruler); height: var(--ruler); background: var(--invert); color: var(--on-invert); font-size: 12px; }
+.corner b { position: absolute; font-weight: inherit; line-height: 1; }
+.corner b:first-child { right: 6px; top: 5px; }
+.corner b:last-child { left: 6px; bottom: 5px; }
+.corner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 0.5px), currentColor calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); scale: -1 1; opacity: 0.5; }
+@media not all and (hover: hover) and (pointer: fine) { .x i, .y i { display: none; } }

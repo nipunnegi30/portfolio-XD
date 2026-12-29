@@ -1,0 +1,12 @@
+.wrap { position: relative; display: inline-flex; max-width: 100%; }
+.wrap[data-copy="done"] button { background: var(--green); color: var(--ink); border-color: var(--green); }
+.wrap[data-copy="done"] button::before { background: var(--green); }
+.wrap[data-copy="done"] [data-icon="check"] { animation: tick 0.4s var(--spring); }
+.tag { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 5; pointer-events: none; }
+.tag > span { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--invert); color: var(--on-invert); white-space: nowrap; animation: pop 0.4s var(--spring); transform-origin: 20px 100%; }
+.tag > span::after { content: ""; position: absolute; left: 18px; top: 100%; border: 6px solid transparent; border-top-color: var(--invert); border-bottom: 0; }
+.wrap[data-side="right"] .tag { left: auto; right: 0; }
+.wrap[data-side="right"] .tag > span { transform-origin: calc(100% - 20px) 100%; }
+.wrap[data-side="right"] .tag > span::after { left: auto; right: 18px; }
+@keyframes pop { from { scale: 0; rotate: -10deg; } }
+@keyframes tick { from { scale: 0; } }

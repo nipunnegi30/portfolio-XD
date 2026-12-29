@@ -1,5 +1,5 @@
 .outline { display: none; }
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   .outline { display: block; position: sticky; top: calc(var(--nav-h) + 40px); align-self: start; }
   .outline a { display: block; padding: 9px 12px; border-left: 4px solid var(--line); color: var(--text-3); background: var(--canvas); }
   .outline a:hover { color: var(--text); }

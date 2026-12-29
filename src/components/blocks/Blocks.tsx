@@ -7,6 +7,7 @@ import { FlipCards } from "./FlipCards";
 import { Gallery } from "./Gallery";
 import { Stages } from "./Stages";
 import { Stats } from "./Stats";
+import { Cards, Funnel, Heading, Say, Steps } from "./Story";
 import { SwatchButton } from "./SwatchButton";
 import s from "./blocks.module.css";
 
@@ -17,7 +18,7 @@ const List = ({ title, items }: { title: string; items: string[] }) => (
 export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
-      return <div className={s.text}>{block.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>;
+      return <div className={s.text}>{block.paragraphs.map((p, i) => <p key={i}><Say words={p} /></p>)}</div>;
 
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
@@ -28,14 +29,14 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div>
           <div className={s.scroll} tabIndex={0} role="region" aria-label="Comparison table">
-            <table className={s.table}>
+            <table className={s.table} data-words={block.rows.every((r) => r.cells.every((c) => typeof c === "string")) || undefined}>
               <thead><tr>{block.columns.map((c, i) => <th key={c} scope="col" data-hl={i === block.highlight || undefined}>{c}</th>)}</tr></thead>
               <tbody>
                 {block.rows.map((r) => (
                   <tr key={r.name}>
-                    <th scope="row">{r.name}<span>{r.kind}</span></th>
+                    <th scope="row">{r.name}{r.kind && <span>{r.kind}</span>}</th>
                     {r.cells.map((c, i) => (
-                      <td key={i} data-hl={i + 1 === block.highlight || undefined}>
+                      <td key={i} data-hl={(i + 1 === block.highlight && !r.quiet) || undefined}>
                         {typeof c === "string" ? c : c ? <span className={s.tick}><Icon name="check" size={14} /><span className="sr">Yes</span></span> : <span className={s.no}>No</span>}
                       </td>
                     ))}
@@ -48,6 +49,10 @@ export function BlockView({ block }: { block: Block }) {
         </div>
       );
 
+    case "heading": return <Heading block={block} />;
+    case "steps": return <Steps block={block} />;
+    case "funnel": return <Funnel block={block} />;
+    case "cards": return <Cards block={block} />;
     case "gallery": return <Gallery pictures={block.pictures} caption={block.caption} />;
     case "stats": return <Stats items={block.items} note={block.note} />;
     case "flip": return <FlipCards hint={block.hint} cards={block.cards} />;
@@ -76,7 +81,7 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <ul className={s.touch}>
           {block.items.map((t) => (
-            <li key={t.name}>
+            <li key={t.name} data-play>
               <div className={s.touchPic}><ImageSlot picture={t.picture} sizes="(max-width: 809px) 100vw, 320px" /></div>
               <div className={s.touchText}><p className={s.small}>{t.name}</p><h4 className="h5">{t.title}</h4><p className="muted">{t.text}</p></div>
             </li>
@@ -112,6 +117,6 @@ export function BlockView({ block }: { block: Block }) {
       );
 
     case "pair":
-      return <div className={s.pair}>{block.pictures.map((p) => <div key={p.alt}><ImageSlot picture={p} sizes="(max-width: 809px) 100vw, 480px" /></div>)}</div>;
+      return <div className={s.pair}>{block.pictures.map((p) => <div key={p.alt} data-play><ImageSlot picture={p} sizes="(max-width: 809px) 100vw, 480px" /></div>)}</div>;
   }
 }
